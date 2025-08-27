@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Free Buy/Sell Signal</title>
+  <style>
+    body { font-family: sans-serif; background:#f5f7fa; margin:0; padding:20px; }
+    h1 { font-size:18px; }
+    select, button { padding:8px; font-size:14px; }
+    .widget { margin-top:15px; }
+  </style>
+</head>
+<body>
+  <h1>Buy/Sell Signal (TradingView)</h1>
+  <p>Select an asset and see the live signal:</p>
+
+  <select id="symbol">
+    <option value="OANDA:XAUUSD">Gold (XAUUSD)</option>
+    <option value="BINANCE:BTCUSDT">Bitcoin (BTC/USDT)</option>
+    <option value="OANDA:EURUSD">EUR/USD</option>
+    <option value="NASDAQ:AAPL">Apple (AAPL)</option>
+    <option value="NASDAQ:TSLA">Tesla (TSLA)</option>
+  </select>
+  <button onclick="loadWidget()">Show Signal</button>
+
+  <div id="widget" class="widget"></div>
+
+  <script>
+    function loadWidget() {
+      let sym = document.getElementById("symbol").value;
+      document.getElementById("widget").innerHTML = "";
+      new TradingView.widget({
+        "container_id": "widget",
+        "width": "100%",
+        "height": 500,
+        "symbol": sym,
+        "interval": "1D",
+        "timezone": "Etc/UTC",
+        "theme": "light",
+        "style": "1",
+        "locale": "en",
+        "toolbar_bg": "#f1f3f6",
+        "enable_publishing": false,
+        "withdateranges": true,
+        "hide_side_toolbar": false,
+        "allow_symbol_change": true,
+        "details": true,
+        "studies": [],
+      });
+    }
+  </script>
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+</body>
+</html>
